@@ -26,6 +26,7 @@ const PROJECTS: ProjectData[] = [
     tags: ['LangGraph', 'Pinecone', 'DeepEval', 'LangSmith'],
     liveUrl: 'https://ragchatbott-zeta.vercel.app',
     codeUrl: 'https://github.com/Tarunmakode123/RAG-Chatbot',
+    image: '/brightwave-rag.jpg',
   },
   {
     number: '02',
@@ -35,6 +36,7 @@ const PROJECTS: ProjectData[] = [
     summary:
       'n8n workflow that runs every morning, collects fresher jobs from LinkedIn, uses OpenAI to filter by experience, finds official company websites, extracts contact details and saves leads to Google Sheets for a calling team to verify.',
     tags: ['n8n', 'OpenAI', 'Apify', 'Firecrawl'],
+    image: '/linkedin-automation.jpg',
   },
   {
     number: '03',
@@ -45,6 +47,7 @@ const PROJECTS: ProjectData[] = [
       'QLoRA fine-tuning of Qwen2.5-1.5B-Instruct on a free Google Colab T4 GPU; replies following the required format rose from 0% to 100% on 8 held-out questions.',
     tags: ['QLoRA', 'PEFT', 'Hugging Face'],
     codeUrl: 'https://github.com/Tarunmakode123/llm-finetune-qlora-support-style',
+    image: '/qlora-finetune.jpg',
   },
   {
     number: '04',
@@ -54,6 +57,7 @@ const PROJECTS: ProjectData[] = [
     summary:
       'Role-based dashboards (Admin, Owner, Security Guard) with an automated dues calculation engine, real-time updates with Supabase Realtime, and WhatsApp reminders through n8n.',
     tags: ['React', 'Supabase', 'n8n'],
+    image: '/societytrack.jpg',
   },
 ];
 
