@@ -235,7 +235,7 @@ const HeroSection = () => {
 
           <FadeIn delay={0.35} y={16}>
             <p className="mx-auto mt-3 max-w-[20rem] text-[9px] font-medium uppercase tracking-[0.24em] text-white/75">
-              AI DEVELOPER · CONTENT CREATOR · AUTOMATION
+              AI ENGINEER · AUTOMATION
             </p>
           </FadeIn>
 
@@ -345,7 +345,7 @@ const HeroSection = () => {
 
             <FadeIn delay={0.85} y={20}>
               <p className="mx-auto mt-3 max-w-[20rem] text-[9px] sm:mt-4 sm:text-xs md:mx-0 md:mt-7 md:max-w-none md:text-sm font-medium uppercase tracking-[0.24em] text-white/75">
-                AI DEVELOPER · CONTENT CREATOR · AUTOMATION
+                AI ENGINEER · AUTOMATION
               </p>
             </FadeIn>
 

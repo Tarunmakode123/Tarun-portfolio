@@ -1,6 +1,6 @@
 # 👋 Hi, I'm Tarun Kumar Makode
 
-**AI Developer & Content Creator** focused on building AI-powered products, intelligent automation systems, SaaS platforms, and practical digital solutions. I enjoy turning complex ideas into useful products and sharing what I build through AI-focused content.
+**AI Engineer** focused on building AI-powered products, intelligent automation systems, SaaS platforms, and practical digital solutions. I enjoy turning complex ideas into useful products and sharing what I build.
 
 ---
 
@@ -10,7 +10,7 @@
 - ⚡ **AI Automation** — Design intelligent workflows and integrations that reduce repetitive manual work.
 - 🚀 **SaaS & Full-Stack Solutions** — Build practical digital platforms and products with user-focused experiences.
 - 🏛️ **GovTech Solutions** — Explore technology-driven platforms that make public services and information easier to discover.
-- 🎥 **AI Content Creation** — Create practical AI content, tutorials, demonstrations, and insights around building with AI.
+- 🧠 **AI Engineering** — Build RAG pipelines, fine-tuned models, guardrails, and evaluation workflows.
 
 ---
 
@@ -23,7 +23,7 @@
 | **Automation** | Creating workflow automations, integrations, and tools that reduce manual effort. |
 | **SaaS Platforms** | Building practical web platforms, dashboards, and digital products. |
 | **GovTech Solutions** | Exploring technology for government-scheme discovery and public-service platforms. |
-| **AI Content Creation** | Creating educational content and practical demonstrations around AI. |
+| **AI Engineering** | Building RAG pipelines, fine-tuned models, and evaluation workflows. |
 
 ---
 
@@ -77,7 +77,7 @@ Explore my complete portfolio, featured projects, capabilities, and live work:
 
 I'm open to conversations around AI products, automation, collaborations, content, and new ideas.
 
-- 💼 **[LinkedIn](https://www.linkedin.com/in/tarun-kumar-makode-805719290/)**
+- 💼 **[LinkedIn](https://www.linkedin.com/in/tarun-kumar-makode)**
 - 🐙 **[GitHub](https://github.com/Tarunmakode123)**
 - ✉️ **[Email](mailto:aiwithtarun1@gmail.com)**
 - 💬 **[WhatsApp](https://wa.me/918305059502)**

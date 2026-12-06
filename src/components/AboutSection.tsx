@@ -40,7 +40,7 @@ const SKILL_GROUPS = [
 const STATS = [
   '40+ Projects Built',
   '15+ AI Products',
-  'Content Creator',
+  'AI Engineer',
   '2026 Portfolio',
 ];
 

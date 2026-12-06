@@ -26,7 +26,7 @@ const CONTACT_METHODS: ContactMethod[] = [
     icon: Linkedin,
     label: 'LinkedIn',
     value: 'Tarun Kumar Makode',
-    href: 'https://www.linkedin.com/in/tarun-kumar-makode-805719290/',
+    href: 'https://www.linkedin.com/in/tarun-kumar-makode',
   },
   {
     icon: Github,

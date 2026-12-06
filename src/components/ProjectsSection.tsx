@@ -6,53 +6,58 @@ import LiveProjectButton from './LiveProjectButton';
 interface ProjectData {
   number: string;
   category: string;
-  tagCategory: 'AI PRODUCTS' | 'INSTITUTIONAL' | 'AUTOMATION' | 'GOVTECH';
+  tagCategory: 'AI' | 'AUTOMATION';
   name: string;
   summary: string;
-  liveUrl: string;
-  image: string;
+  tags: string[];
+  liveUrl?: string;
+  codeUrl?: string;
+  image?: string;
 }
 
 const PROJECTS: ProjectData[] = [
   {
     number: '01',
-    category: 'Personal · Marketplace',
-    tagCategory: 'AI PRODUCTS',
-    name: 'AgentHub – AI Agent Marketplace',
-    summary: 'A marketplace for discovering and comparing AI agents in one place.',
-    liveUrl: 'https://ai-agent-marketplace-eta.vercel.app',
-    image: '/project1.png',
+    category: 'AI · RAG Chatbot',
+    tagCategory: 'AI',
+    name: 'Brightwave Help Assistant – RAG Chatbot',
+    summary:
+      'LangGraph pipeline with hybrid retrieval (Pinecone + BM25), guardrails (PII redaction, prompt-injection and scope checks, citation validation), LangSmith tracing, and a DeepEval evaluation study. CI/CD with GitHub Actions, deployed on Vercel.',
+    tags: ['LangGraph', 'Pinecone', 'DeepEval', 'LangSmith'],
+    liveUrl: 'https://ragchatbott-zeta.vercel.app',
+    codeUrl: 'https://github.com/Tarunmakode123/RAG-Chatbot',
   },
   {
     number: '02',
-    category: 'Institutional · Placement Platform',
-    tagCategory: 'INSTITUTIONAL',
-    name: 'PlaceIQ – Placement Management Platform',
-    summary: 'A streamlined platform for managing placements, tracking progress, and guiding students.',
-    liveUrl: 'https://placementiq-suite.vercel.app',
-    image: '/project2.png',
+    category: 'Automation · n8n Workflow',
+    tagCategory: 'AUTOMATION',
+    name: 'LinkedIn AI Automation – Fresher Placement Drive',
+    summary:
+      'n8n workflow that runs every morning, collects fresher jobs from LinkedIn, uses OpenAI to filter by experience, finds official company websites, extracts contact details and saves leads to Google Sheets for a calling team to verify.',
+    tags: ['n8n', 'OpenAI', 'Apify', 'Firecrawl'],
   },
   {
     number: '03',
-    category: 'Automation · SaaS',
-    tagCategory: 'AUTOMATION',
-    name: 'CampusShortlist – Automated Eligibility Filtering',
-    summary: 'An automation tool that filters candidates based on eligibility and saves manual review time.',
-    liveUrl: 'https://talent-filter-pro.vercel.app',
-    image: '/project3.png',
+    category: 'AI · Fine-Tuning',
+    tagCategory: 'AI',
+    name: 'Fine-tuned LLM for Customer-Support Reply Style',
+    summary:
+      'QLoRA fine-tuning of Qwen2.5-1.5B-Instruct on a free Google Colab T4 GPU; replies following the required format rose from 0% to 100% on 8 held-out questions.',
+    tags: ['QLoRA', 'PEFT', 'Hugging Face'],
+    codeUrl: 'https://github.com/Tarunmakode123/llm-finetune-qlora-support-style',
   },
   {
     number: '04',
-    category: 'GovTech · Discovery Platform',
-    tagCategory: 'GOVTECH',
-    name: 'SarkariSahayak – Government Scheme Discovery Platform',
-    summary: 'A discovery platform that helps users find relevant government schemes faster.',
-    liveUrl: 'https://scheme-seeker-nine.vercel.app',
-    image: '/project4.png',
+    category: 'AI · Automation',
+    tagCategory: 'AUTOMATION',
+    name: 'SocietyTrack – AI Tenant Tracking for Housing Societies',
+    summary:
+      'Role-based dashboards (Admin, Owner, Security Guard) with an automated dues calculation engine, real-time updates with Supabase Realtime, and WhatsApp reminders through n8n.',
+    tags: ['React', 'Supabase', 'n8n'],
   },
 ];
 
-const CATEGORIES = ['ALL', 'AI PRODUCTS', 'INSTITUTIONAL', 'AUTOMATION', 'GOVTECH'];
+const CATEGORIES = ['ALL', 'AI', 'AUTOMATION'];
 
 interface ProjectCardProps {
   project: ProjectData;
@@ -111,27 +116,55 @@ const ProjectCard = ({ project, index, total }: ProjectCardProps) => {
               <p className="max-w-2xl text-[12px] leading-relaxed text-[#D7E2EA]/68 sm:text-base">
                 {project.summary}
               </p>
+              <div className="mt-1 flex flex-wrap gap-2">
+                {project.tags.map((tag) => (
+                  <span
+                    key={tag}
+                    className="rounded-full border border-[#D7E2EA]/15 bg-[#D7E2EA]/[0.05] px-3 py-1 text-[10px] sm:text-xs font-medium uppercase tracking-wider text-[#D7E2EA]/80"
+                  >
+                    {tag}
+                  </span>
+                ))}
+              </div>
             </div>
           </div>
 
-          <div className="w-full shrink-0 pt-0 sm:w-auto sm:self-auto sm:pt-2 md:pt-3">
-            <LiveProjectButton href={project.liveUrl} className="w-full sm:w-auto" />
-          </div>
+          {(project.liveUrl || project.codeUrl) && (
+            <div className="flex w-full shrink-0 flex-col gap-2.5 pt-0 sm:w-auto sm:flex-row sm:self-auto sm:pt-2 md:pt-3">
+              {project.liveUrl && (
+                <LiveProjectButton label="Live Project" href={project.liveUrl} className="w-full sm:w-auto" />
+              )}
+              {project.codeUrl && (
+                <LiveProjectButton label="View Code" href={project.codeUrl} className="w-full sm:w-auto" />
+              )}
+            </div>
+          )}
         </div>
 
-        {/* Bottom row: single large image */}
+        {/* Bottom row: project image or placeholder */}
         <div className="flex-1 min-h-0">
           <div
             className="h-full overflow-hidden rounded-[28px] sm:rounded-[50px] md:rounded-[60px]"
             style={{ height: 'clamp(200px, 58vw, 520px)' }}
           >
-            <img
-              src={project.image}
-              alt={`${project.name} preview`}
-              className="h-full w-full object-cover"
-              loading="lazy"
-              draggable={false}
-            />
+            {project.image ? (
+              <img
+                src={project.image}
+                alt={`${project.name} preview`}
+                className="h-full w-full object-cover"
+                loading="lazy"
+                draggable={false}
+              />
+            ) : (
+              <div className="flex h-full w-full flex-col items-center justify-center border border-[#D7E2EA]/12 bg-[#141418] p-6 text-center">
+                <span className="text-[10px] sm:text-xs font-medium uppercase tracking-[0.3em] text-[#D7E2EA]/45">
+                  {project.category}
+                </span>
+                <p className="mt-3 max-w-xl font-bold uppercase tracking-tight text-[#D7E2EA]/85" style={{ fontSize: 'clamp(1.25rem, 3vw, 2.25rem)' }}>
+                  {project.name}
+                </p>
+              </div>
+            )}
           </div>
         </div>
       </motion.article>
