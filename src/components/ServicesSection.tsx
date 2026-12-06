@@ -88,7 +88,7 @@ const ServicesSection = () => {
         {SERVICES.map((service, i) => (
           <FadeIn key={service.number} delay={i * 0.1} y={30}>
             <motion.div
-              className="group flex cursor-default flex-row items-start gap-6 py-8 sm:gap-10 sm:py-10 md:gap-14 md:py-12"
+              className="group flex cursor-default flex-row items-start gap-4 py-7 sm:gap-10 sm:py-10 md:gap-14 md:py-12"
               initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.45 }}
@@ -126,7 +126,7 @@ const ServicesSection = () => {
                   <span className="absolute left-0 -bottom-1 h-px w-0 bg-[#0C0C0C]/60 transition-all duration-500 group-hover:w-full group-hover:bg-[#0C0C0C]/88" />
                 </motion.h3>
 
-                <p className="text-[11px] font-medium uppercase tracking-[0.38em] text-[#0C0C0C]/52 transition-opacity duration-300 group-hover:text-[#0C0C0C]/70 sm:text-xs">
+                <p className="text-[10px] font-medium uppercase tracking-[0.18em] sm:tracking-[0.38em] text-[#0C0C0C]/52 transition-opacity duration-300 group-hover:text-[#0C0C0C]/70 sm:text-xs">
                   {service.keywords}
                 </p>
 

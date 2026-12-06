@@ -87,12 +87,12 @@ const ProjectCard = ({ project, index, total }: ProjectCardProps) => {
   return (
     <div
       ref={cardRef}
-      className="sticky top-20 sm:top-24 md:top-32 min-h-[72vh] sm:min-h-[85vh] w-full mb-8 sm:mb-12"
+      className="relative md:sticky md:top-32 min-h-0 md:min-h-[85vh] w-full mb-6 sm:mb-10 md:mb-12"
       style={{ top: `${96 + index * 28}px` }}
     >
       <motion.article
         style={{ scale }}
-        className="origin-top mx-auto flex h-full w-full flex-col gap-3 sm:gap-6 md:gap-8 rounded-[32px] sm:rounded-[50px] md:rounded-[60px] border-2 border-[#D7E2EA] bg-[#0C0C0C] p-3.5 sm:p-6 md:p-8"
+        className="origin-top mx-auto flex h-full w-full flex-col gap-4 sm:gap-6 md:gap-8 rounded-[24px] sm:rounded-[50px] md:rounded-[60px] border-2 border-[#D7E2EA] bg-[#0C0C0C] p-4 sm:p-6 md:p-8"
       >
         {/* Top row: number + meta + button */}
         <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between sm:gap-6">
@@ -148,14 +148,14 @@ const ProjectCard = ({ project, index, total }: ProjectCardProps) => {
         {/* Bottom row: project image or placeholder */}
         <div className="flex-1 min-h-0 w-full">
           <div
-            className="relative w-full overflow-hidden rounded-[28px] sm:rounded-[50px] md:rounded-[60px]"
-            style={{ height: 'clamp(200px, 58vw, 520px)' }}
+            className="relative w-full aspect-video md:aspect-auto overflow-hidden rounded-[18px] sm:rounded-[40px] md:rounded-[60px] bg-[#141418]"
+            style={{ height: 'clamp(180px, 52vw, 520px)' }}
           >
             {project.image ? (
               <img
                 src={project.image}
                 alt={`${project.name} preview`}
-                className="block h-full w-full object-cover object-top"
+                className="block h-full w-full object-contain md:object-cover md:object-top"
                 decoding="async"
                 draggable={false}
               />
