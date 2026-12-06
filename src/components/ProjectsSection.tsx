@@ -146,17 +146,17 @@ const ProjectCard = ({ project, index, total }: ProjectCardProps) => {
         </div>
 
         {/* Bottom row: project image or placeholder */}
-        <div className="flex-1 min-h-0">
+        <div className="flex-1 min-h-0 w-full">
           <div
-            className="h-full overflow-hidden rounded-[28px] sm:rounded-[50px] md:rounded-[60px]"
+            className="relative w-full overflow-hidden rounded-[28px] sm:rounded-[50px] md:rounded-[60px]"
             style={{ height: 'clamp(200px, 58vw, 520px)' }}
           >
             {project.image ? (
               <img
                 src={project.image}
                 alt={`${project.name} preview`}
-                className="h-full w-full object-cover"
-                loading="lazy"
+                className="block h-full w-full object-cover object-top"
+                decoding="async"
                 draggable={false}
               />
             ) : (
