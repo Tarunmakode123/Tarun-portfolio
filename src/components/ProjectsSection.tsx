@@ -157,6 +157,7 @@ const ProjectCard = ({ project, index, total }: ProjectCardProps) => {
                 alt={`${project.name} preview`}
                 className="block h-full w-full object-contain md:object-cover md:object-top"
                 decoding="async"
+                fetchPriority="low"
                 draggable={false}
               />
             ) : (

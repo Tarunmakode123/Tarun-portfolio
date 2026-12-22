@@ -23,7 +23,7 @@ const App = () => {
       style={{ overflowX: 'clip', background: '#0C0C0C' }}
     >
       {showIntro && <IntroSplash onComplete={() => setShowIntro(false)} />}
-      <HeroSection />
+      <HeroSection deferVideo={showIntro} />
       <AboutSection />
       <ServicesSection />
       <ProjectsSection />

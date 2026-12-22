@@ -7,7 +7,11 @@ const NAV_LINKS = [
   { label: 'Contact', href: '#contact' },
 ];
 
-const HeroSection = () => {
+interface HeroSectionProps {
+  deferVideo?: boolean;
+}
+
+const HeroSection = ({ deferVideo = false }: HeroSectionProps) => {
   const sectionRef = useRef<HTMLElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const [muted, setMuted] = useState(true);
@@ -37,6 +41,7 @@ const HeroSection = () => {
 
   // Keep the video alive while scrolling so it does not stop off-screen
   useEffect(() => {
+    if (deferVideo) return;
     ensurePlaying();
 
     const onVisibilityChange = () => {
@@ -58,7 +63,7 @@ const HeroSection = () => {
       document.removeEventListener('visibilitychange', onVisibilityChange);
       window.removeEventListener('scroll', onScroll);
     };
-  }, []);
+  }, [deferVideo]);
 
   // Mobile Safari is stricter about inline autoplay, so set the attributes directly too.
   useEffect(() => {
@@ -68,8 +73,10 @@ const HeroSection = () => {
     v.muted = mutedRef.current;
     v.setAttribute('playsinline', '');
     v.setAttribute('webkit-playsinline', 'true');
-    ensurePlaying();
-  }, []);
+    if (!deferVideo) {
+      ensurePlaying();
+    }
+  }, [deferVideo]);
 
   // Make sure playback resumes whenever the hero comes back into view
   useEffect(() => {
@@ -143,13 +150,18 @@ const HeroSection = () => {
       <div className="relative h-[58svh] w-full overflow-hidden md:absolute md:inset-0 md:h-full">
         <video
           ref={videoRef}
-          autoPlay
+          autoPlay={!deferVideo}
           muted={muted}
           loop
           playsInline
-          preload="auto"
-          onLoadedData={ensurePlaying}
-          onCanPlay={ensurePlaying}
+          preload={deferVideo ? 'none' : 'auto'}
+          poster="/hero-poster.jpg"
+          onLoadedData={() => {
+            if (!deferVideo) ensurePlaying();
+          }}
+          onCanPlay={() => {
+            if (!deferVideo) ensurePlaying();
+          }}
           className="absolute inset-0 h-full w-full object-cover object-center md:object-top"
         >
           <source src="/tarun-avator-potfolio-video.mp4" type="video/mp4" />
